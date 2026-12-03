@@ -1,0 +1,333 @@
+/* ==========================================================================
+   TropVerse — shared design system
+   --------------------------------------------------------------------------
+   One monotone look for every TropVerse site. Link this file from each site
+   and build with the tokens and components below.
+   ========================================================================== */
+
+/* ---- Tokens ------------------------------------------------------------- */
+:root,
+[data-theme="dark"] {
+  --tv-bg: #09090a;
+  --tv-surface: #101012;
+  --tv-raised: #161618;
+  --tv-hover: #1c1c1f;
+  --tv-line: rgba(255, 255, 255, 0.07);
+  --tv-line-strong: rgba(255, 255, 255, 0.14);
+  --tv-text: #ededee;
+  --tv-text-2: #a1a1a6;
+  --tv-text-3: #636368;
+  --tv-accent: #ffffff;
+  --tv-accent-ink: #09090a;
+  --tv-glow: rgba(255, 255, 255, 0.06);
+  --tv-shadow: 0 1px 0 rgba(255, 255, 255, 0.03) inset, 0 20px 40px -24px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --tv-bg: #f7f7f6;
+  --tv-surface: #ffffff;
+  --tv-raised: #ffffff;
+  --tv-hover: #f1f1f0;
+  --tv-line: rgba(0, 0, 0, 0.07);
+  --tv-line-strong: rgba(0, 0, 0, 0.14);
+  --tv-text: #111112;
+  --tv-text-2: #5c5c61;
+  --tv-text-3: #8e8e93;
+  --tv-accent: #111112;
+  --tv-accent-ink: #ffffff;
+  --tv-glow: rgba(0, 0, 0, 0.035);
+  --tv-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 20px 40px -28px rgba(0, 0, 0, 0.18);
+  color-scheme: light;
+}
+
+:root {
+  --tv-font: "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI",
+    system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  --tv-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, Consolas, monospace;
+
+  --tv-r-sm: 8px;
+  --tv-r: 14px;
+  --tv-r-lg: 20px;
+
+  --tv-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --tv-max: 1120px;
+}
+
+/* ---- Base --------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--tv-bg);
+  color: var(--tv-text);
+  font-family: var(--tv-font);
+  font-size: 15px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.3s var(--tv-ease), color 0.3s var(--tv-ease);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+}
+
+::selection {
+  background: var(--tv-text);
+  color: var(--tv-bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--tv-text);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* ---- Layout ------------------------------------------------------------- */
+.tv-container {
+  width: 100%;
+  max-width: var(--tv-max);
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* ---- Top bar (use on every site) ---------------------------------------- */
+.tv-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: color-mix(in srgb, var(--tv-bg) 78%, transparent);
+  backdrop-filter: saturate(140%) blur(14px);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  border-bottom: 1px solid var(--tv-line);
+}
+
+.tv-topbar__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  gap: 16px;
+}
+
+.tv-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.tv-brand__mark {
+  width: 22px;
+  height: 22px;
+  display: grid;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--tv-accent);
+  color: var(--tv-accent-ink);
+}
+
+.tv-brand__sep {
+  color: var(--tv-text-3);
+  font-weight: 400;
+}
+
+.tv-brand__sub {
+  color: var(--tv-text-2);
+  font-weight: 500;
+}
+
+.tv-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+/* ---- Buttons ------------------------------------------------------------ */
+.tv-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid var(--tv-line);
+  background: var(--tv-surface);
+  color: var(--tv-text);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s var(--tv-ease), border-color 0.2s var(--tv-ease),
+    transform 0.2s var(--tv-ease);
+}
+
+.tv-btn:hover {
+  background: var(--tv-hover);
+  border-color: var(--tv-line-strong);
+}
+
+.tv-btn:active {
+  transform: scale(0.98);
+}
+
+.tv-btn--primary {
+  background: var(--tv-accent);
+  color: var(--tv-accent-ink);
+  border-color: transparent;
+}
+
+.tv-btn--primary:hover {
+  background: var(--tv-accent);
+  opacity: 0.88;
+}
+
+.tv-btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--tv-text-2);
+}
+
+.tv-btn--ghost:hover {
+  color: var(--tv-text);
+  background: var(--tv-hover);
+  border-color: transparent;
+}
+
+.tv-btn--icon {
+  width: 36px;
+  padding: 0;
+}
+
+/* ---- Cards -------------------------------------------------------------- */
+.tv-card {
+  background: var(--tv-surface);
+  border: 1px solid var(--tv-line);
+  border-radius: var(--tv-r);
+  box-shadow: var(--tv-shadow);
+}
+
+/* ---- Text helpers ------------------------------------------------------- */
+.tv-eyebrow {
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--tv-text-3);
+}
+
+.tv-h1 {
+  font-size: clamp(34px, 5vw, 52px);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  font-weight: 600;
+  margin: 0;
+}
+
+.tv-h2 {
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.tv-muted {
+  color: var(--tv-text-2);
+}
+
+.tv-kbd {
+  display: inline-grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid var(--tv-line-strong);
+  font-family: var(--tv-mono);
+  font-size: 11px;
+  color: var(--tv-text-3);
+  line-height: 1;
+}
+
+/* ---- Badges ------------------------------------------------------------- */
+.tv-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid var(--tv-line);
+  font-size: 11.5px;
+  font-weight: 500;
+  color: var(--tv-text-2);
+  white-space: nowrap;
+}
+
+.tv-badge::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.tv-badge--live::before {
+  background: var(--tv-text);
+}
+
+.tv-badge--beta::before {
+  background: transparent;
+  box-shadow: inset 0 0 0 1.5px var(--tv-text-2);
+}
+
+.tv-badge--soon {
+  color: var(--tv-text-3);
+}
+
+.tv-badge--soon::before {
+  background: var(--tv-text-3);
+  opacity: 0.6;
+}
+
+/* ---- Footer ------------------------------------------------------------- */
+.tv-footer {
+  border-top: 1px solid var(--tv-line);
+  margin-top: 96px;
+  padding: 28px 0 40px;
+  color: var(--tv-text-3);
+  font-size: 13px;
+}
+
+.tv-footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

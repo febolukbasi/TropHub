@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TropHub — Home of the TropVerse</title>
+  <meta name="description" content="TropHub is the home of the TropVerse: every site, your recent activity and one shared look.">
+  <meta name="theme-color" content="#09090a">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="assets/tropverse.css">
+  <link rel="stylesheet" href="assets/hub.css">
+  <script src="assets/tropverse.js" data-site="trophub"></script>
+</head>
+<body>
+
+  <header class="tv-topbar">
+    <div class="tv-container tv-topbar__inner">
+      <a class="tv-brand" href="./" aria-label="TropHub home">
+        <span class="tv-brand__mark" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M1 2.5h10M6 2.5V11" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </span>
+        <span>TropHub</span>
+      </a>
+
+      <nav class="tv-nav" aria-label="Primary">
+        <a class="tv-btn tv-btn--ghost hide-sm" href="#sites">Sites</a>
+        <a class="tv-btn tv-btn--ghost hide-sm" href="#activity">Activity</a>
+        <button class="tv-btn tv-btn--ghost" id="lockBtn" type="button" hidden>Sign out</button>
+        <button class="tv-btn tv-btn--icon tv-btn--ghost" id="themeToggle" type="button" aria-label="Toggle light and dark theme">
+          <svg class="icon-sun" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero tv-container">
+      <p class="tv-eyebrow reveal">The TropVerse</p>
+      <h1 class="tv-h1 reveal" id="greeting">Welcome back.</h1>
+      <p class="hero__lead tv-muted reveal">Every TropVerse site in one place, with one look.</p>
+
+      <label class="search reveal" for="search">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input id="search" type="search" placeholder="Jump to a site…" autocomplete="off" spellcheck="false">
+        <span class="tv-kbd" aria-hidden="true">/</span>
+      </label>
+    </section>
+
+    <!-- Overview stats -->
+    <section class="tv-container reveal stats-wrap" aria-label="Overview">
+     <div class="stats">
+      <div class="stat">
+        <span class="stat__label">Sites</span>
+        <span class="stat__value" id="statSites">–</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Visits this week</span>
+        <span class="stat__value" id="statWeek">0</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Most used</span>
+        <span class="stat__value" id="statTop">—</span>
+      </div>
+      <div class="stat">
+        <span class="stat__label">Last active</span>
+        <span class="stat__value" id="statLast">—</span>
+      </div>
+     </div>
+    </section>
+
+    <!-- Main grid -->
+    <div class="tv-container layout">
+      <section id="sites" class="sites" aria-labelledby="sitesTitle">
+        <div class="section-head">
+          <h2 class="tv-h2" id="sitesTitle">Sites</h2>
+          <span class="section-head__hint hide-sm">Press <span class="tv-kbd">1</span>–<span class="tv-kbd" id="maxKey">6</span> to open</span>
+        </div>
+        <div class="grid" id="grid">
+          <!-- ================================================================
+               SITE TILES
+               To add a site: copy one <a class="tile"> ... </a> block, paste it
+               below the others, then change these four things:
+                 href          the link (e.g. "/mysite/" or "https://mysite.com")
+                 data-icon     video, convert, compass, receipt, split, code,
+                               ruler, notes, tasks, files, calendar, learn,
+                               chart, globe, link or grid
+                 tile__name    the site's name
+                 tile__blurb   one short line about the site
+               Optional: data-status="beta" or "soon" ("soon" can't be clicked).
+               The icon, label and "Open" footer are added automatically.
+               ================================================================ -->
+
+          <a class="tile" href="/tropyglot/" data-icon="video" data-status="live">
+            <h3 class="tile__name">Tropyglot</h3>
+            <p class="tile__blurb">Learn languages from any YouTube video.</p>
+          </a>
+
+          <a class="tile" href="/filetrop/" data-icon="convert" data-status="live">
+            <h3 class="tile__name">FileTrop</h3>
+            <p class="tile__blurb">Convert files between formats, like MP3 to WAV or JPG to PDF.</p>
+          </a>
+
+          <a class="tile" href="/traveltropia/" data-icon="compass" data-status="live">
+            <h3 class="tile__name">TravelTropia</h3>
+            <p class="tile__blurb">Plan trips with an itinerary and budget built in.</p>
+          </a>
+
+          <a class="tile" href="/trally/" data-icon="receipt" data-status="live">
+            <h3 class="tile__name">Trally</h3>
+            <p class="tile__blurb">Turn your spending into a clear list. Save as PDF or image.</p>
+          </a>
+
+          <a class="tile" href="/tropsplit/" data-icon="split" data-status="live">
+            <h3 class="tile__name">TropSplit</h3>
+            <p class="tile__blurb">Split group costs fairly, in any currency.</p>
+          </a>
+
+          <a class="tile" href="/tropcode/" data-icon="code" data-status="live">
+            <h3 class="tile__name">TropCode</h3>
+            <p class="tile__blurb">Learn coding languages through fun minigames.</p>
+          </a>
+
+          <a class="tile" href="/tralue/" data-icon="ruler" data-status="live">
+            <h3 class="tile__name">Tralue</h3>
+            <p class="tile__blurb">Convert design units: px, em, rem, vw and more.</p>
+          </a>
+
+          <!-- Paste new tiles above this line -->
+        </div>
+        <p class="empty-search" id="emptySearch" hidden>No site matches “<span id="emptyTerm"></span>”.</p>
+      </section>
+
+      <aside id="activity" class="activity" aria-labelledby="activityTitle">
+        <div class="section-head">
+          <h2 class="tv-h2" id="activityTitle">Recent activity</h2>
+          <button class="link-btn" id="clearActivity" type="button" hidden>Clear</button>
+        </div>
+        <div class="tv-card activity__card">
+          <ol class="feed" id="feed"></ol>
+          <div class="feed-empty" id="feedEmpty" hidden>
+            <div class="feed-empty__icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            </div>
+            <p class="feed-empty__title">Nothing here yet</p>
+            <p class="feed-empty__text">Open a site and your activity across the TropVerse will show up here.</p>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <footer class="tv-footer">
+    <div class="tv-container tv-footer__inner">
+      <span>© <span id="year"></span> TropVerse</span>
+      <span>Your activity stays in this browser.</span>
+    </div>
+  </footer>
+
+  <!-- Admin dialog: sign in, first-time setup, add a site -->
+  <dialog class="dialog" id="adminDialog" aria-labelledby="dialogTitle">
+    <button class="dialog__close tv-btn tv-btn--icon tv-btn--ghost" type="button" data-close aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+
+    <!-- Sign in -->
+    <section id="viewLogin" hidden>
+      <p class="tv-eyebrow">Admin</p>
+      <h2 class="dialog__title" id="dialogTitle">Sign in to add a site</h2>
+      <form id="loginForm" class="form" autocomplete="on">
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="current-password" required></label>
+        <p class="form-error" id="loginError" role="alert" hidden></p>
+        <div class="form__actions">
+          <button class="tv-btn" type="button" data-close>Cancel</button>
+          <button class="tv-btn tv-btn--primary" type="submit">Sign in</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- First-time setup -->
+    <section id="viewSetup" hidden>
+      <p class="tv-eyebrow">One-time setup</p>
+      <h2 class="dialog__title">Create your admin login</h2>
+      <p class="dialog__text">This login unlocks <strong>Add site</strong>. Your password is never stored, only a scrambled version of it.</p>
+      <form id="setupForm" class="form">
+        <label class="field"><span>Username</span><input name="username" autocomplete="username" required></label>
+        <label class="field"><span>Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" required></label>
+        <label class="field"><span>Repeat password</span><input name="password2" type="password" autocomplete="new-password" required></label>
+        <p class="form-error" id="setupError" role="alert" hidden></p>
+        <div class="form__actions">
+          <button class="tv-btn" type="button" data-close>Cancel</button>
+          <button class="tv-btn tv-btn--primary" type="submit">Create login</button>
+        </div>
+      </form>
+    </section>
+
+    <section id="viewSetupDone" hidden>
+      <p class="tv-eyebrow">One-time setup</p>
+      <h2 class="dialog__title">One last step</h2>
+      <ol class="steps">
+        <li>Copy the code below.</li>
+        <li>In your GitHub repository, open <code>assets/login.js</code> and click the pencil icon to edit it.</li>
+        <li>Replace the <code>window.TROPHUB_ADMIN</code> block at the bottom with this code, then commit.</li>
+      </ol>
+      <pre class="code" id="setupSnippet"></pre>
+      <div class="form__actions">
+        <button class="tv-btn" type="button" data-close>Done</button>
+        <button class="tv-btn tv-btn--primary" type="button" id="copySnippet">Copy code</button>
+      </div>
+    </section>
+
+    <!-- Add a site -->
+    <section id="viewAdd" hidden>
+      <p class="tv-eyebrow">Signed in</p>
+      <h2 class="dialog__title">Add a site</h2>
+      <form id="addForm" class="form" novalidate>
+        <label class="field"><span>Name</span><input name="name" maxlength="40" placeholder="My portfolio" required></label>
+        <label class="field"><span>Web address</span><input name="url" inputmode="url" placeholder="example.com" required></label>
+        <label class="field"><span>Short description <em>optional</em></span><input name="blurb" maxlength="90" placeholder="One short line"></label>
+        <label class="field"><span>Icon</span>
+          <select name="icon">
+            <option value="link">Link</option>
+            <option value="globe">Globe</option>
+            <option value="video">Video</option>
+            <option value="convert">Convert</option>
+            <option value="compass">Travel</option>
+            <option value="receipt">Receipt</option>
+            <option value="split">Split</option>
+            <option value="code">Code</option>
+            <option value="ruler">Ruler</option>
+            <option value="notes">Notes</option>
+            <option value="calendar">Calendar</option>
+            <option value="chart">Chart</option>
+            <option value="learn">Book</option>
+            <option value="grid">Grid</option>
+          </select>
+        </label>
+        <p class="form-error" id="addError" role="alert" hidden></p>
+        <div class="form__actions">
+          <button class="tv-btn" type="button" data-close>Close</button>
+          <button class="tv-btn tv-btn--primary" type="submit">Add site</button>
+        </div>
+      </form>
+
+      <div class="manage" id="manageWrap" hidden>
+        <div class="manage__head">
+          <span class="tv-eyebrow">Added in this browser</span>
+          <button class="link-btn" type="button" id="copyCode">Copy as code</button>
+        </div>
+        <ul class="manage__list" id="manageList"></ul>
+        <p class="manage__note">These are only saved in this browser. To show them to everyone, click <strong>Copy as code</strong> and paste it into the tile list in <code>index.html</code>.</p>
+      </div>
+    </section>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="assets/login.js"></script>
+  <script src="assets/hub.js"></script>
+</body>
+</html>
